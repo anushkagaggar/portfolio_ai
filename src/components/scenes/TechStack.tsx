@@ -28,11 +28,9 @@ import {
   SiNextdotjs,
   SiTypescript,
   SiSqlalchemy,
-  SiRedis,
   SiScipy,
   SiModelcontextprotocol,
   SiReact,
-  SiTailwindcss,
 } from "react-icons/si";
 import { VscAzure } from "react-icons/vsc";
 import { Section } from "@/components/ui/Section";
@@ -47,7 +45,7 @@ type Tech = {
   mono?: string;
 };
 
-// Inverted triangle (9/8/7/6/5/4/2) in priority order.
+// Inverted triangle (9/8/7/6/5/3/2) in priority order.
 const ROWS: Tech[][] = [
   [
     { name: "Python", Icon: SiPython, color: "#3776AB" },
@@ -74,9 +72,9 @@ const ROWS: Tech[][] = [
     { name: "Ollama", Icon: SiOllama, color: "#000000" },
     { name: "Groq", wordmark: "groq", color: "#F04D22" },
     { name: "MCP", Icon: SiModelcontextprotocol, color: "#000000" },
-    { name: "Langfuse", mono: "Lf", color: "#E11312" },
+    { name: "Langfuse", img: "/images/langfuse.svg" },
     { name: "Qdrant", img: "/images/qdrant.png" },
-    { name: "Redis", Icon: SiRedis, color: "#FF4438" },
+    { name: "Redis", img: "/images/redis.svg" },
     { name: "Hugging Face", Icon: SiHuggingface, color: "#FFD21E" },
   ],
   [
@@ -95,13 +93,12 @@ const ROWS: Tech[][] = [
     { name: "GitLab", Icon: SiGitlab, color: "#FC6D26" },
   ],
   [
-    { name: "Apache Airflow", Icon: SiApacheairflow, color: "#017CEE" },
     { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
     { name: "React", Icon: SiReact, color: "#61DAFB" },
     { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   ],
   [
-    { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#06B6D4" },
+    { name: "Apache Airflow", Icon: SiApacheairflow, color: "#017CEE" },
     { name: "Linux", img: "/images/linux.png" },
   ],
 ];
