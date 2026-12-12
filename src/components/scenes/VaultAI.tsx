@@ -1,7 +1,7 @@
 import { Section, Chip } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { Upload, Database, ArrowRight, Github, ExternalLink } from "lucide-react";
-import { AGENTS, VAULTAI_STACK } from "@/data/projects";
+import { Upload, Database, ShieldCheck, ArrowRight, Github, ExternalLink } from "lucide-react";
+import { AGENTS, VAULTAI_METRICS, VAULTAI_STACK, VAULTAI_VERSIONS } from "@/data/projects";
 import { siteConfig } from "@/config/site";
 
 export function VaultAI() {
@@ -9,7 +9,7 @@ export function VaultAI() {
     <Section
       id="vaultai"
       title="VaultAI: a financial intelligence platform."
-      intro="Not a chatbot. A production full-stack GenAI system: users bring their financial data, a RAG layer grounds every answer, and three agents plan, invest, and optimize, with confidence scoring and guardrails keeping the LLM honest."
+      intro="Not a chatbot. A production full-stack GenAI app, built in nine versions: it explains your spending, plans budgets and goals, scans bills, listens to your voice, and plugs into Claude Desktop. Code does the math, the AI only explains it, and evals keep it honest."
     >
       {/* repo + live links */}
       <Reveal className="mb-10 flex flex-wrap gap-3">
@@ -36,15 +36,17 @@ export function VaultAI() {
       {/* the flow */}
       <Reveal>
         <div className="transition duration-200 hover:-translate-y-1 hover:scale-[1.03] hover:border-accent hover:shadow-[0_16px_36px_-16px_rgba(79,70,229,0.45)] mb-10 flex flex-col items-stretch gap-3 rounded-xl border border-line bg-paper p-5 sm:flex-row sm:items-center">
-          <FlowStep icon={<Upload size={16} />} title="Upload" sub="Financial data" />
+          <FlowStep icon={<Upload size={16} />} title="Add" sub="Form, bill, voice, docs" />
           <FlowArrow />
-          <FlowStep icon={<Database size={16} />} title="Qdrant" sub="User-isolated retrieval" />
+          <FlowStep icon={<Database size={16} />} title="Ground" sub="Code math + Qdrant RAG" />
           <FlowArrow />
           <div className="transition duration-200 hover:-translate-y-1 hover:scale-[1.03] hover:border-accent hover:shadow-[0_16px_36px_-16px_rgba(79,70,229,0.45)] flex flex-1 items-center justify-center rounded-lg border border-accent/30 bg-accent-soft px-4 py-3 text-center">
             <span className="font-mono text-xs text-accent">
-              Plan · Invest · Goal agents
+              Budget · Invest · Goal agents
             </span>
           </div>
+          <FlowArrow />
+          <FlowStep icon={<ShieldCheck size={16} />} title="Validate" sub="Guardrails + confidence" />
         </div>
       </Reveal>
 
@@ -59,15 +61,48 @@ export function VaultAI() {
         ))}
       </Reveal>
 
+      {/* measured results */}
+      <Reveal className="mt-10">
+        <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
+          measured results
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {VAULTAI_METRICS.map((m) => (
+            <div key={m.label} className="transition duration-200 hover:-translate-y-1 hover:scale-[1.03] hover:border-accent hover:shadow-[0_16px_36px_-16px_rgba(79,70,229,0.45)] rounded-xl border border-line bg-paper p-5">
+              <p className="whitespace-nowrap font-grotesk text-xl font-medium text-accent">{m.value}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* version by version */}
+      <Reveal className="mt-10">
+        <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
+          built in nine versions
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {VAULTAI_VERSIONS.map((v) => (
+            <div key={v.version} className="transition duration-200 hover:-translate-y-1 hover:scale-[1.03] hover:border-accent hover:shadow-[0_16px_36px_-16px_rgba(79,70,229,0.45)] rounded-xl border border-line bg-paper p-5">
+              <h3 className="font-grotesk text-base font-medium text-ink">
+                <span className="mr-2 font-mono text-xs text-accent">{v.version}</span>
+                {v.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{v.detail}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
       {/* what makes it production-grade */}
       <Reveal className="mt-6 grid gap-3 sm:grid-cols-2">
         <Highlight
-          title="Validation-driven analytics"
-          body="Confidence scoring and guardrails reduce LLM hallucinations on financial outputs."
+          title="Validated before it is shown"
+          body="Every number the AI writes is compared with the real data. If a check fails, the user sees the plain numbers or nothing, never the wrong text."
         />
         <Highlight
-          title="Deterministic agents"
-          body="LangGraph orchestration with reproducible financial simulations and optimization logic."
+          title="Evals in CI"
+          body="Recorded replies are replayed on every push through GitHub Actions, and a score below its threshold fails the change."
         />
       </Reveal>
 

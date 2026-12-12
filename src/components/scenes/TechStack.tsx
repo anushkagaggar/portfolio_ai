@@ -27,7 +27,14 @@ import {
   SiApacheairflow,
   SiNextdotjs,
   SiTypescript,
+  SiSqlalchemy,
+  SiRedis,
+  SiScipy,
+  SiModelcontextprotocol,
+  SiReact,
+  SiTailwindcss,
 } from "react-icons/si";
+import { VscAzure } from "react-icons/vsc";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -40,7 +47,7 @@ type Tech = {
   mono?: string;
 };
 
-// Inverted triangle (8/7/6/5/4/3) in priority order.
+// Inverted triangle (9/8/7/6/5/4/2) in priority order.
 const ROWS: Tech[][] = [
   [
     { name: "Python", Icon: SiPython, color: "#3776AB" },
@@ -48,6 +55,7 @@ const ROWS: Tech[][] = [
     { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
     { name: "NumPy", Icon: SiNumpy, color: "#4DABCF" },
     { name: "Pandas", Icon: SiPandas, color: "#150458" },
+    { name: "SciPy", Icon: SiScipy, color: "#8CAAE6" },
     { name: "Matplotlib", img: "/images/matplotlib.png" },
     { name: "Keras", Icon: SiKeras, color: "#D00000" },
     { name: "scikit-learn", Icon: SiScikitlearn, color: "#F7931E" },
@@ -58,33 +66,42 @@ const ROWS: Tech[][] = [
     { name: "OpenCV", Icon: SiOpencv, color: "#5C3EE8" },
     { name: "FastAPI", Icon: SiFastapi, color: "#009688" },
     { name: "Pydantic", Icon: SiPydantic, color: "#E92063" },
+    { name: "SQLAlchemy", Icon: SiSqlalchemy, color: "#D71F00" },
     { name: "LangChain", Icon: SiLangchain, color: "#1C3C3C" },
     { name: "LangGraph", img: "/images/langgraph.png" },
   ],
   [
     { name: "Ollama", Icon: SiOllama, color: "#000000" },
     { name: "Groq", wordmark: "groq", color: "#F04D22" },
+    { name: "MCP", Icon: SiModelcontextprotocol, color: "#000000" },
+    { name: "Langfuse", mono: "Lf", color: "#E11312" },
     { name: "Qdrant", img: "/images/qdrant.png" },
+    { name: "Redis", Icon: SiRedis, color: "#FF4438" },
+    { name: "Hugging Face", Icon: SiHuggingface, color: "#FFD21E" },
+  ],
+  [
     { name: "AWS", img: "/images/aws.png" },
     { name: "GCP", Icon: SiGooglecloud, color: "#4285F4" },
+    { name: "Azure", Icon: VscAzure, color: "#0078D4" },
     { name: "Vercel", Icon: SiVercel, color: "#000000" },
-  ],
-  [
-    { name: "Hugging Face", Icon: SiHuggingface, color: "#FFD21E" },
     { name: "Docker", Icon: SiDocker, color: "#2496ED" },
     { name: "MLflow", Icon: SiMlflow, color: "#0194E2" },
-    { name: "Prometheus", Icon: SiPrometheus, color: "#E6522C" },
-    { name: "Grafana", Icon: SiGrafana, color: "#F46800" },
   ],
   [
+    { name: "Prometheus", Icon: SiPrometheus, color: "#E6522C" },
+    { name: "Grafana", Icon: SiGrafana, color: "#F46800" },
     { name: "Git", Icon: SiGit, color: "#F05032" },
     { name: "GitHub", Icon: SiGithub, color: "#181717" },
     { name: "GitLab", Icon: SiGitlab, color: "#FC6D26" },
-    { name: "Apache Airflow", Icon: SiApacheairflow, color: "#017CEE" },
   ],
   [
+    { name: "Apache Airflow", Icon: SiApacheairflow, color: "#017CEE" },
     { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
+    { name: "React", Icon: SiReact, color: "#61DAFB" },
     { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
+  ],
+  [
+    { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#06B6D4" },
     { name: "Linux", img: "/images/linux.png" },
   ],
 ];

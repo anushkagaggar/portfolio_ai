@@ -6,7 +6,7 @@ export type SkillGroup = {
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: "Languages",
-    items: ["Python", "SQL", "TypeScript", "Next.js", "Linux"],
+    items: ["Python", "SQL", "TypeScript", "Next.js", "React", "Tailwind CSS", "Linux"],
   },
   {
     title: "ML & statistics",
@@ -18,6 +18,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Clustering",
       "Model evaluation",
       "Model deployment",
+      "Model fine-tuning",
     ],
   },
   {
@@ -35,11 +36,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Vector search",
       "Confidence scoring",
       "Guardrails",
+      "LLM evals",
+      "LLM-as-a-judge",
     ],
   },
   {
     title: "Backend & APIs",
-    items: ["FastAPI", "Pydantic", "JWT auth", "Async programming"],
+    items: [
+      "FastAPI",
+      "Pydantic",
+      "JWT auth",
+      "Async programming",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Redis",
+      "MCP server",
+    ],
   },
   {
     title: "Infra & MLOps",
@@ -69,6 +81,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "LangChain",
       "LangGraph",
       "Ollama",
+      "MCP",
+      "Langfuse",
+      "SciPy",
+      "Hugging Face Transformers",
     ],
   },
   {
